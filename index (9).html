@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perpustakaan Online</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--nav:#ffffff;--card:#ffffff;--bd:#e8ecf3;--ac:#3157d5;--h:#172033;--tx:#718096;--ac2:#3554c3;--ok:#15966b;--bad:#d94c59;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,h4{color:var(--h);margin:0}
+.top{background:var(--nav);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-weight:800;color:var(--h);font-size:18px;letter-spacing:.5px;margin-right:auto}
+.logo b{color:var(--ac2)}
+.top a{color:var(--tx);text-decoration:none;padding:7px 12px;border-radius:8px;transition:.2s}
+.top a:hover{background:var(--card);color:var(--h)}
+.top a.on{background:var(--ac);color:#fff}
+.who{font-size:12px;color:var(--ac2)}
+main{max-width:1050px;margin:0 auto;padding:22px 20px 60px;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;transition:transform .12s,filter .2s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.95)}
+.btn.sec{background:transparent;border:1px solid var(--bd);color:var(--ac2)}
+.btn.bad{background:transparent;border:1px solid #f1c4c8;color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:12px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--h);border-radius:8px;padding:9px 11px;font:inherit}
+input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px #3157d530}
+label{display:block;font-size:12px;color:var(--ac2);margin:0 0 5px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:15px;transition:.2s}
+.stat:hover{transform:translateY(-3px);border-color:var(--ac)}
+.stat small{display:block;color:var(--tx)}.stat strong{font-size:26px;color:var(--h)}
+.book{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.book:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 12px 26px #243a7418}
+.cover{height:110px;display:grid;place-items:center;font-size:32px;font-weight:900;letter-spacing:3px;color:#fff;background:linear-gradient(140deg,#263e83,#4f6fe0)}
+.book:nth-child(3n+2) .cover{background:linear-gradient(140deg,#2b7067,#52a99a)}
+.book:nth-child(3n) .cover{background:linear-gradient(140deg,#4f397e,#9472c6)}
+.bb{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cat{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ac2);font-weight:700}
+.book h4{font-size:14px;line-height:1.35}
+.meta{font-size:11px}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:9px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#e6f7f0;color:var(--ok)}
+.pill.o{background:#ffebee;color:var(--bad)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-align:left;color:var(--ac2);letter-spacing:.5px;padding:10px;border-bottom:1px solid var(--bd)}
+td{padding:10px;border-bottom:1px solid #eef0f5;color:var(--h)}
+tr{transition:background .15s}tbody tr:hover{background:#f6f8fd}
+.tw{overflow-x:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.tools input{flex:1;min-width:180px}.tools select{width:auto}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.acard{width:min(400px,100%);background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px;animation:fade .4s}
+.acard .f{margin-bottom:13px}.demo{font-size:11px;background:var(--bg);border-radius:8px;padding:10px;margin-top:14px;line-height:1.7}
+.link{color:var(--ac2);cursor:pointer;text-decoration:underline;background:none;border:0;font:inherit}
+.err{color:var(--bad);font-size:12px;min-height:16px;margin:4px 0}
+.toast{position:fixed;box-shadow:0 8px 24px #1a2c5030;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ac);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.od{color:var(--bad);font-weight:700}
+.empty{text-align:center;padding:30px;color:var(--tx)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s), K='nautica_perpus_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const plus=d=>{const t=new Date();t.setDate(t.getDate()+d);return t.toISOString().slice(0,10)};
+const seed=()=>({
+ books:[
+  {id:1,isbn:'978-602-03-1234-5',title:'Laskar Pelangi',author:'Andrea Hirata',publisher:'Bentang Pustaka',year:2005,category:'Novel',stock:5},
+  {id:2,isbn:'978-602-04-5678-9',title:'Bumi',author:'Tere Liye',publisher:'Gramedia',year:2014,category:'Novel',stock:4},
+  {id:3,isbn:'978-623-00-1122-3',title:'Dasar-Dasar Pemrograman Web',author:'Abdul Kadir',publisher:'Andi',year:2022,category:'Teknologi',stock:7},
+  {id:4,isbn:'978-602-11-2233-4',title:'Jaringan Komputer',author:'-',publisher:'Informatika',year:2021,category:'Teknologi',stock:3},
+  {id:5,isbn:'978-602-22-3344-5',title:'Sejarah Indonesia Modern',author:'M.C. Ricklefs',publisher:'Gadjah Mada University Press',year:2008,category:'Sejarah',stock:2}],
+ users:[
+  {id:1,name:'Administrator',username:'admin',password:'password',role:'admin'},
+  {id:2,name:'Petugas Perpustakaan',username:'petugas',password:'password',role:'petugas'},
+  {id:3,name:'Anggota Demo',username:'anggota',password:'password',role:'anggota'}],
+ loans:[],nid:{b:6,u:4,l:1}});
+let db=null,me=null,edit=null,q='',cat='',mode='login',err='';
+try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+db=db||seed();
+try{const id=+sessionStorage.getItem('nu');me=db.users.find(u=>u.id===id)||null}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+const manage=()=>me&&me.role!=='anggota';
+const U=id=>(db.users.find(u=>u.id===id)||{}).name||'-', B=id=>(db.books.find(b=>b.id===id)||{}).title||'-';
+const active=l=>l.status==='dipinjam';
+
+function borrow(uid,bid,due){
+ const b=db.books.find(x=>x.id===bid);
+ if(!b||b.stock<1)return toast('Stok buku habis.');
+ if(db.loans.some(l=>l.user_id===uid&&l.book_id===bid&&active(l)))return toast('Buku ini sedang dipinjam anggota tersebut.');
+ b.stock--;db.loans.push({id:db.nid.l++,user_id:uid,book_id:bid,loan_date:today(),due_date:due||plus(7),return_date:null,status:'dipinjam'});
+ save();toast('Peminjaman berhasil dicatat.');render();
+}
+function giveBack(id){
+ const l=db.loans.find(x=>x.id===id);if(!l||!active(l))return;
+ l.status='dikembalikan';l.return_date=today();const b=db.books.find(x=>x.id===l.book_id);if(b)b.stock++;
+ save();toast('Buku dikembalikan.');render();
+}
+function login(e){
+ e.preventDefault();const f=e.target;
+ const u=db.users.find(x=>x.username===f.u.value.trim().toLowerCase()&&x.password===f.p.value);
+ if(!u){err='Username atau password tidak sesuai.';return render()}
+ me=u;err='';try{sessionStorage.setItem('nu',u.id)}catch(x){}
+ location.hash='dashboard';render();
+}
+function register(e){
+ e.preventDefault();const f=e.target,un=f.u.value.trim().toLowerCase();
+ if(f.p.value.length<6)err='Password minimal 6 karakter.';
+ else if(f.p.value!==f.p2.value)err='Konfirmasi password tidak cocok.';
+ else if(db.users.some(x=>x.username===un))err='Username sudah dipakai.';
+ else{
+  const u={id:db.nid.u++,name:f.n.value.trim(),username:un,password:f.p.value,role:'anggota'};
+  db.users.push(u);save();me=u;err='';try{sessionStorage.setItem('nu',u.id)}catch(x){}
+  location.hash='books';toast('Akun berhasil dibuat.');return render();
+ }
+ render();
+}
+function logout(){me=null;try{sessionStorage.removeItem('nu')}catch(e){}location.hash='';render()}
+function saveBook(e){
+ e.preventDefault();const f=e.target;
+ const d={isbn:f.isbn.value.trim(),title:f.title.value.trim(),author:f.author.value.trim(),publisher:f.publisher.value.trim(),year:+f.year.value||null,category:f.category.value.trim()||'Umum',stock:Math.max(0,parseInt(f.stock.value)||0)};
+ if(edit){Object.assign(db.books.find(b=>b.id===edit),d);toast('Data buku diperbarui.')}
+ else{db.books.push({id:db.nid.b++,...d});toast('Buku ditambahkan ke katalog.')}
+ edit=null;save();render();
+}
+function delBook(id){
+ if(db.loans.some(l=>l.book_id===id))return toast('Buku punya riwayat transaksi, tidak bisa dihapus.');
+ if(!confirm('Yakin hapus buku ini?'))return;
+ db.books=db.books.filter(b=>b.id!==id);save();toast('Buku dihapus.');render();
+}
+const loanRows=(ls,withAct)=>ls.length?ls.map(l=>{
+ const od=active(l)&&l.due_date<today();
+ return `<tr><td>${esc(U(l.user_id))}</td><td>${esc(B(l.book_id))}</td><td>${l.loan_date}</td><td class="${od?'od':''}">${l.due_date}${od?' (telat)':''}</td><td><span class="pill ${active(l)?'o':''}">${active(l)?'Dipinjam':'Dikembalikan'}</span></td>${withAct?`<td>${active(l)?`<button class="btn sm sec" onclick="giveBack(${l.id})">Kembalikan</button>`:''}</td>`:''}</tr>`}).join(''):`<tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>`;
+const myLoans=()=>db.loans.filter(l=>manage()||l.user_id===me.id).slice().reverse();
+const table=(rows,act)=>`<div class="tw"><table><thead><tr><th>ANGGOTA</th><th>BUKU</th><th>PINJAM</th><th>JATUH TEMPO</th><th>STATUS</th>${act?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+
+function vDash(){
+ const n=db.loans.filter(active).length;
+ return `<h2>Selamat datang, ${esc(me.name)}</h2><p>Kelola koleksi dan transaksi perpustakaan dari satu tempat.</p>
+ <div class="stats"><div class="stat"><small>Judul buku</small><strong>${db.books.length}</strong></div>
+ <div class="stat"><small>Total stok</small><strong>${db.books.reduce((a,b)=>a+b.stock,0)}</strong></div>
+ <div class="stat"><small>Anggota</small><strong>${db.users.filter(u=>u.role==='anggota').length}</strong></div>
+ <div class="stat"><small>Sedang dipinjam</small><strong>${n}</strong></div></div>
+ <div class="panel"><h3>Transaksi terbaru</h3>${table(loanRows(myLoans().slice(0,7)))}</div>`;
+}
+function vBooks(){
+ const cats=[...new Set(db.books.map(b=>b.category))].sort();
+ const list=db.books.filter(b=>(`${b.title} ${b.author} ${b.isbn} ${b.publisher}`).toLowerCase().includes(q.toLowerCase())&&(!cat||b.category===cat)).sort((a,b)=>a.title.localeCompare(b.title));
+ const e=edit?db.books.find(b=>b.id===edit):{};
+ const form=manage()?`<div class="panel"><h3>${edit?'Edit buku':'Tambah buku baru'}</h3><form onsubmit="saveBook(event)"><div class="form">
+  <div><label>ISBN</label><input name="isbn" value="${esc(e.isbn)}"></div>
+  <div><label>Judul *</label><input name="title" required value="${esc(e.title)}"></div>
+  <div><label>Penulis *</label><input name="author" required value="${esc(e.author)}"></div>
+  <div><label>Penerbit</label><input name="publisher" value="${esc(e.publisher)}"></div>
+  <div><label>Tahun</label><input name="year" type="number" min="1000" max="2100" value="${esc(e.year)}"></div>
+  <div><label>Kategori</label><input name="category" value="${esc(e.category)}"></div>
+  <div><label>Stok</label><input name="stock" type="number" min="0" required value="${e.stock==null?0:e.stock}"></div></div>
+  <p><button class="btn">${edit?'Simpan perubahan':'Tambah ke katalog'}</button> ${edit?'<button type="button" class="btn sec" onclick="edit=null;render()">Batal</button>':''}</p></form></div>`:'';
+ return `<h2>Katalog buku</h2>${form}
+ <div class="tools"><input id="q" type="search" placeholder="Cari judul, penulis, ISBN…" value="${esc(q)}" oninput="q=this.value;render(true)">
+ <select onchange="cat=this.value;render()"><option value="">Semua kategori</option>${cats.map(c=>`<option ${c===cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <div class="grid">${list.map(b=>{
+  const mine=db.loans.some(l=>l.user_id===me.id&&l.book_id===b.id&&active(l));
+  return `<article class="book"><div class="cover">${esc(b.title.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</div><div class="bb">
+  <div class="cat">${esc(b.category)}</div><h4>${esc(b.title)}</h4><div class="meta">oleh ${esc(b.author)}</div><div class="meta">${esc(b.year||'')} ${b.publisher?'· '+esc(b.publisher):''}</div>
+  <div class="row"><span class="pill ${b.stock?'':'o'}">${b.stock?'Tersedia · '+b.stock:'Habis'}</span>
+  ${me.role==='anggota'?`<button class="btn sm" ${b.stock<1||mine?'disabled':''} onclick="borrow(${me.id},${b.id})">${mine?'Dipinjam':'Pinjam'}</button>`:`<span><button class="btn sm sec" onclick="edit=${b.id};render();scrollTo(0,0)">Edit</button> <button class="btn sm bad" onclick="delBook(${b.id})">Hapus</button></span>`}</div></div></article>`}).join('')||'<div class="empty">Buku tidak ditemukan.</div>'}</div>`;
+}
+function vLoans(){
+ const act=myLoans().filter(active);
+ const form=manage()?`<div class="panel"><h3>Catat peminjaman</h3><form onsubmit="event.preventDefault();const f=this;borrow(+f.m.value,+f.b.value,f.d.value)"><div class="form">
+  <div><label>Anggota</label><select name="m">${db.users.filter(u=>u.role==='anggota').map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></div>
+  <div><label>Buku</label><select name="b">${db.books.filter(b=>b.stock>0).map(b=>`<option value="${b.id}">${esc(b.title)} (${b.stock})</option>`).join('')}</select></div>
+  <div><label>Jatuh tempo</label><input name="d" type="date" value="${plus(7)}" min="${today()}"></div></div>
+  <p><button class="btn">Pinjamkan</button></p></form></div>`:`<p>Pinjam buku langsung dari halaman Buku. Pinjaman aktif kamu ada di bawah ini.</p>`;
+ return `<h2>Peminjaman</h2>${form}<div class="panel"><h3>Sedang dipinjam</h3>${table(loanRows(act,true),true)}</div>`;
+}
+function vMembers(){
+ return `<h2>Data anggota</h2><div class="panel"><div class="tw"><table><thead><tr><th>NAMA</th><th>USERNAME</th><th>PINJAMAN AKTIF</th></tr></thead><tbody>${db.users.filter(u=>u.role==='anggota').map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.username)}</td><td>${db.loans.filter(l=>l.user_id===u.id&&active(l)).length}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+const vHist=()=>`<h2>Riwayat transaksi</h2><div class="panel">${table(loanRows(myLoans()))}</div>`;
+
+function vAuth(){
+ const reg=mode==='register';
+ return `<div class="auth"><div class="acard"><div class="logo" style="margin-bottom:16px">Perpus<b>Online</b></div>
+ <h2>${reg?'Buat akun anggota':'Selamat datang'}</h2><p>${reg?'Daftar untuk meminjam buku.':'Masuk untuk mengakses perpustakaan.'}</p>
+ <form onsubmit="${reg?'register':'login'}(event)">
+ ${reg?'<div class="f"><label>Nama lengkap</label><input name="n" required></div>':''}
+ <div class="f"><label>Username</label><input name="u" required autocomplete="username"></div>
+ <div class="f"><label>Password</label><input name="p" type="password" required autocomplete="${reg?'new-password':'current-password'}"></div>
+ ${reg?'<div class="f"><label>Konfirmasi password</label><input name="p2" type="password" required autocomplete="new-password"></div>':''}
+ <div class="err">${esc(err)}</div><button class="btn" style="width:100%">${reg?'Daftar':'Masuk'}</button></form>
+ <p style="text-align:center;margin:14px 0 0">${reg?'Sudah punya akun?':'Belum punya akun?'} <button class="link" onclick="mode='${reg?'login':'register'}';err='';render()">${reg?'Masuk':'Daftar'}</button></p>
+ ${reg?'':'<div class="demo"><b>Akun demo</b><br>admin / password<br>petugas / password<br>anggota / password</div>'}</div></div>`;
+}
+function render(keepFocus){
+ const app=$('#app');
+ if(!me){app.innerHTML=vAuth();return}
+ let r=(location.hash.slice(1)||'dashboard');
+ if(r==='members'&&!manage())r='dashboard';
+ const pages={dashboard:vDash,books:vBooks,loans:vLoans,members:vMembers,history:vHist};
+ if(!pages[r])r='dashboard';
+ const nav=[['dashboard','Dashboard'],['books','Buku'],['loans','Peminjaman'],...(manage()?[['members','Anggota']]:[]),['history','Riwayat']];
+ app.innerHTML=`<header class="top"><span class="logo">Perpus<b>Online</b></span>${nav.map(n=>`<a href="#${n[0]}" class="${n[0]===r?'on':''}">${n[1]}</a>`).join('')}<span class="who">${esc(me.name)} · ${esc(me.role)}</span><button class="btn sm sec" onclick="logout()">Keluar</button></header><main>${pages[r]()}</main>`;
+ if(keepFocus){const i=$('#q');if(i){i.focus();i.setSelectionRange(q.length,q.length)}}
+}
+addEventListener('hashchange',()=>{edit=null;render()});
+render();
+</script>
+</body>
+</html>
